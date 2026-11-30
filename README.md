@@ -259,3 +259,11 @@ the author. See [ATTRIBUTION.md](ATTRIBUTION.md) for the ideas and books this
 planner draws on.
 
 <p align="center"><sub>Made for people who plan on paper but live on a screen.</sub></p>
+
+---
+
+## Support
+
+**Sponsor:** [GitHub Sponsors](https://github.com/sponsors/drsamonline) · [Ko-fi](https://ko-fi.com/matneo) · [PayPal](https://paypal.me/drsohilmomin?locale.x=en_GB&country.x=IN) · [books](https://www.amazon.com/stores/author/B08ZT331LY/allbooks) · UPI `drsohilboi@ybl` — free, offline, no account
+
+Nothing is gated behind it: no accounts, no tracking.
