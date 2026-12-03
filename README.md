@@ -155,6 +155,12 @@ git clone https://github.com/drsamonline/planner-pro.git
 cd planner-pro
 python3 -m http.server 8080 --directory app
 # open http://localhost:8080
+
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="planner-pro — An offline-first planner for day, week, month and year. Multi-profile, PIN locked, no accounts, no servers, no networking code. ~210 KB of vanilla JS." width="100%">
+</p>
+<!-- visual:end -->
 ```
 
 > Opening `app/index.html` directly from disk works too — the app is written as
