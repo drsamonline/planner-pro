@@ -158,7 +158,7 @@ python3 -m http.server 8080 --directory app
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="planner-pro — An offline-first planner for day, week, month and year. Multi-profile, PIN locked, no accounts, no servers, no networking code. ~210 KB of vanilla JS." width="100%">
+  <img src="assets/readme/card.svg" alt="planner-pro: An offline-first planner for day, week, month and year. Multi-profile, PIN locked, no accounts, no servers, no networking code. ~210 KB of vanilla JS." width="100%">
 </p>
 <!-- visual:end -->
 ```
