@@ -45,10 +45,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
-      - name: Install the browser the page suite drives
+          node-version: 20
+      # The page suite launches a browser, so this job needs the same two things the e2e job above has:
+      # Chrome on the runner and puppeteer-core to drive it. Without them the suite printed 0.
+      - name: Install Chromium
+        id: chrome
+        uses: browser-actions/setup-chrome@v1
+      - name: Install the browser driver the page suite uses
         run: npm install --no-audit --no-fund --no-save puppeteer-core
       - name: The five checks, pinned to gate-kit's canonical commit
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
         run: |
           git clone --quiet https://github.com/drsamonline/gate-kit /tmp/gate-kit
           git -C /tmp/gate-kit checkout --quiet 67be0cae27e2a9bfcc18ffc3583103eb1673131e
