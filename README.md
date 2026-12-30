@@ -278,5 +278,5 @@ Nothing is gated behind it: no accounts, no tracking.
 
 ```
 node test-node.js
-0 passed, 1 failed
+122 passed, 0 failed
 ```

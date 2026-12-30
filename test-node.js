@@ -11,13 +11,15 @@
 const { spawnSync } = require("child_process");
 const path = require("path");
 
-const SUITES = ["smoke.mjs"];
+/* The suite is test/smoke.mjs — this repository's directory is `test`, not `tests`. */
+const SUITES = ["../test/smoke.mjs"];
 let passed = 0, failed = 0, broke = 0;
 
 SUITES.forEach(function (name) {
   const run = spawnSync(process.execPath, [path.join(__dirname, "tests", name)], { encoding: "utf8", timeout: 300000 });
   const out = String(run.stdout || "") + String(run.stderr || "");
-  const re = /(\d+)\/(\d+) assertions passed/g;
+  /* It prints "122/122 checks passed"; the runner looked for "N/M assertions passed". */
+  const re = /(\d+)\/(\d+) checks passed/g;
   let m;
   while ((m = re.exec(out))) { passed += Number(m[1]); failed += Number(m[2]) - Number(m[1]); }
   if (run.status !== 0) {

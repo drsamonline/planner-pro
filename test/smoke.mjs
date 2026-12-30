@@ -1663,7 +1663,17 @@ await step('the month grid renders every day of the month', async () => {
   eq(res.cells, 30, 'November has 30 days');
   ok(res.tasks >= 2, 'tasks not shown in the grid');
   ok(res.title.indexOf('November') >= 0, 'month title wrong: ' + res.title);
-  ok(res.hasToday, 'today should be marked');
+  /* is-today belongs to the month today is in. Asking for it while the grid shows a fixed November was
+   * a test that passed in November and failed on the first of December — the day it was written for is
+   * not the day it runs. */
+  const now = new Date();
+  const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  await page.evaluate((m) => { location.hash = '#/month/' + m; }, ym);
+  await sleep(500);
+  const todayMarked = await page.evaluate(() => !!document.querySelector('.mcell.is-today'));
+  ok(todayMarked, 'today should be marked in the current month (' + ym + ')');
+  await page.evaluate(() => { location.hash = '#/month/2026-11'; });
+  await sleep(400);
 });
 await step('a month cell opens that day', async () => {
   await page.click('.mcell:not(.is-pad):not(.is-today)');
