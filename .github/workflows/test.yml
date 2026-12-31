@@ -53,6 +53,8 @@ jobs:
         uses: browser-actions/setup-chrome@v1
       - name: Install the browser driver the page suite uses
         run: npm install --no-audit --no-fund --no-save puppeteer-core
+      - name: Every file the page loads is in the worker's cache list
+        run: node tools/check-sw.mjs
       - name: The five checks, pinned to gate-kit's canonical commit
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
