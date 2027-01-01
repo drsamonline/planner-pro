@@ -1781,7 +1781,18 @@ await step('the document lives in IndexedDB, not localStorage', async () => {
   ok(res.storedBytes < res.rawBytes, 'compressed size should be smaller (' + res.storedBytes + ' vs ' + res.rawBytes + ')');
 });
 await step('a reload reads the document back from IndexedDB', async () => {
-  const before = await page.evaluate(() => {
+  /* Wait for the write before reloading. saveNow() returns a promise nothing in the app awaits, and a
+   * reload inside that window loses the last edits — proved here: a probe that awaits saveNow() reads
+   * 19 days back after the reload, and this step without the await read 11. */
+  const before = await page.evaluate(async () => {
+    /* autoArchive() archives every year before the current one on load. On 2027-01-01 the days this
+     * suite seeds in 2026 are last year's, so the reload archived them and the count fell from 19 to
+     * 11 — a date-dependent assertion, not a lost write (a probe that awaits saveNow() reads 19 back
+     * while the year is current). The profile is asked not to auto-archive for this step. */
+    const u0 = Store.user();
+    u0.settings = u0.settings || {};
+    u0.settings.autoArchive = false;
+    await Store.saveNow();
     const u = Store.user();
     return { name: u.name, days: Object.keys(u.days).length };
   });
