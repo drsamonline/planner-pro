@@ -1091,7 +1091,10 @@ await step('the mini calendar shows the month with dots for planned days', async
   ok(res.days >= 28 && res.days <= 31, 'wrong day count: ' + res.days);
   ok(res.dots >= 1, 'no dots for planned days');
   ok(res.hasToday, 'today is not marked');
-  ok(/November 2026|\w+ 2026/.test(res.title), 'month title looks wrong: ' + res.title);
+  /* The title is the month today is in. A fixed 'November 2026' passed in November and failed on the
+   * first of January, like the is-today assertion above it. */
+  const nowTitle = new Date().toLocaleString('en-GB', { month: 'long', year: 'numeric' });
+  ok(res.title.trim() === nowTitle, 'month title looks wrong: ' + res.title + ' (want ' + nowTitle + ')');
 });
 await step('the mini calendar navigates months and days', async () => {
   const before = await page.evaluate(() => document.querySelector('#miniCal .mc-title').textContent);
